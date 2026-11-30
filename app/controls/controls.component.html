@@ -1,0 +1,21 @@
+@let unusedViewportHeight = boardConfigData().unusedViewportHeight;
+@let condition = unusedViewportHeight >= 60;
+@let spacing = condition && ((unusedViewportHeight - 60) / 3 + 'px') || 0;
+<div class="container-fluid py-1">
+  <div class="row" [ngStyle]="{'padding-top': spacing, 'padding-bottom': spacing}">
+    <div class="col-sm-6 px-0 pe-sm-2" [ngClass]="{'col-4': !condition, 'col-12 mb-1 mb-sm-0': condition}">
+      <button matButton="filled" class="new-game-btn" (click)="onNewGameClicked(selectRef.value)">New Game</button>
+    </div>
+    <div class="col-sm-6 px-0 ps-sm-2" [ngClass]="{'col-8': !condition, 'col-12': condition}">
+      <mat-form-field class="difficulty-select">
+        <mat-label>Difficulty</mat-label>
+        @let difficultyOptions = boardConfigData().difficultyOptions;
+        <mat-select [value]="difficultyOptions[0].key" #selectRef>
+          @for (difficulty of difficultyOptions; track difficulty.key) {
+          <mat-option [value]="difficulty.key">{{difficulty.key.toLocaleUpperCase()}}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+</div>

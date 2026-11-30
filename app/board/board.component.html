@@ -1,0 +1,13 @@
+@let tileHeight = boardConfigData().tileHeight;
+@let tileBorderBox = tileHeight + 6;
+<div [ngStyle]="{'height': boardConfigData().boardHeight + 'px'}" class="board">
+  @for (tileValue of stack(); track $index) {
+    <app-tile class="float-start" [ngClass]="{'finish-tile': $index === 15 && isFinished(), 'empty': tileValue === 0}" [tileValue]="tileValue" [tileHeight]="tileHeight" (click)="onTileClicked($index)"></app-tile>
+  }
+  @if (isFinished()) {
+    <div class="finished-count bottom-0 end-0 text-center">
+      <div class="position-absolute top-0 start-0 w-100" [ngClass]="{'pt-2': tileBorderBox < 90, 'pt-3': tileBorderBox >= 90 && tileBorderBox < 125, 'pt-4': tileBorderBox >= 125 && tileBorderBox < 190, 'pt-5': tileBorderBox >= 190}">Wins:</div>
+      <div [ngClass]="{'fs-4 pt-1': tileBorderBox < 90, 'fs-2': tileBorderBox >= 90}" [ngStyle]="{'line-height': tileHeight + 'px'}">{{ getFinishedGamesCount() }}</div>
+    </div>
+  }
+</div>

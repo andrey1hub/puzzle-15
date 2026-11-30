@@ -1,0 +1,7 @@
+<div [ngStyle]="{'width': boardConfigData().boardWidth + 'px'}" class="position-relative overflow-hidden mx-auto">
+  <app-controls></app-controls>
+  <router-outlet />
+  <footer class="text-center">
+    &copy; {{ year() }}
+  </footer>
+</div>

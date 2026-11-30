@@ -1,0 +1,10 @@
+@use '@angular/material' as mat;
+
+.new-game-btn {
+  @include mat.button-overrides((filled-container-height: 56px, filled-label-text-size: var(--mat-sys-headline-small-size)));
+  width: 100%;
+}
+
+.difficulty-select {
+  width: 100%;
+}

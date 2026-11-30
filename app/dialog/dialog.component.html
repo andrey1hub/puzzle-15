@@ -1,0 +1,18 @@
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>{{ data.title }}</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <p class="my-4 fs-6 text-center">
+      {{ data.text }}
+    </p>
+  </mat-card-content>
+  <mat-card-actions>
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-6 ps-0 pe-1"><button matButton="outlined" class="w-100 fs-6" (click)="dialogRef.close(false)">{{ data.btnCancel }}</button></div>
+        <div class="col-6 ps-1 pe-0"><button matButton="filled" class="w-100 fs-6" (click)="dialogRef.close(true)">{{ data.btnOk }}</button></div>
+      </div>
+    </div>
+  </mat-card-actions>
+</mat-card>
